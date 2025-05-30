@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_location"
+        android:icon="@drawable/ic_map"
+        android:title="الخريطة" />
+    <item
+        android:id="@+id/nav_alathkar"
+        android:icon="@drawable/ic_alathkar"
+        android:title="الأذكار" />
+    <item
+        android:id="@+id/nav_alsalat"
+        android:icon="@drawable/ic_prayer"
+        android:title="مواقيت الصلاة" />
+    <item
+        android:id="@+id/nav_alquran"
+        android:icon="@drawable/ic_quran"
+        android:title="القرآن" />
+    <item
+        android:id="@+id/nav_almsbaha"
+        android:icon="@drawable/ic_tasbih"
+        android:title="المسبحة" />
+    <item
+        android:id="@+id/nav_qibla"
+        android:icon="@drawable/ic_qibla"
+        android:title="القبلة" />
+</menu>

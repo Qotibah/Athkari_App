@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "828731840531",
+    "project_id": "athkare-118d1",
+    "storage_bucket": "athkare-118d1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828731840531:android:cf1d03835b722afe2107e6",
+        "android_client_info": {
+          "package_name": "com.example.athkare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdBYx5bTbgVd1Wtg5WjKU7YVgSPVc6zW4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

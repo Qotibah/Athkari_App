@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@drawable/makam"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".qbla">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/compass_background"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_centerInParent="true"
+        app:cardCornerRadius="160dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <!-- صورة البوصلة -->
+        <ImageView
+            android:id="@+id/compass_image"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_gravity="center"
+            android:src="@drawable/compass"
+            android:scaleType="centerInside"
+            android:contentDescription="Compass pointing to Qibla" />
+
+    </androidx.cardview.widget.CardView>
+    <!-- نص يوضح اتجاه القبلة -->
+    <TextView
+        android:id="@+id/qibla_direction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp"
+        android:text="اتجاه القبلة"
+        android:textColor="#000000"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+</RelativeLayout>

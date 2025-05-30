@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <menu xmlns:android="http://schemas.android.com/apk/res/android">
+        <item android:id="@+id/alathkar"
+            android:title="alathkar"/>
+        <item android:id="@+id/alsalat"
+            android:title="alsalat"/>
+        <item android:id="@+id/alqoran"
+            android:title="alqoran"/>
+        <item android:id="@+id/almsbha"
+            android:title="almsbha"/>
+        <item android:id="@+id/albosla"
+            android:title="albosla"/>
+    <item android:id="@+id/locatio"
+        android:title="lpcation"/>
+
+</menu>
