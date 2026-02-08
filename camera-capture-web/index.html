@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Capture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p.subtitle {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        #status {
+            font-size: 1.1rem;
+            margin: 20px 0;
+            padding: 15px 25px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        #status.success {
+            border-color: #00e676;
+            color: #00e676;
+        }
+
+        #status.error {
+            border-color: #ff5252;
+            color: #ff5252;
+        }
+
+        #status.waiting {
+            border-color: #ffc107;
+            color: #ffc107;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 20px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .video-wrapper.visible {
+            display: block;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 14px;
+            transform: scaleX(-1);
+        }
+
+        canvas {
+            display: none;
+        }
+
+        .captured-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .captured-section.visible {
+            display: block;
+        }
+
+        .captured-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #00e676;
+        }
+
+        .captured-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 210, 255, 0.2);
+            border: 2px solid rgba(0, 210, 255, 0.3);
+        }
+
+        .captured-image-wrapper img {
+            width: 100%;
+            display: block;
+            border-radius: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 8px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00e676, #00c853);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff5252, #d32f2f);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 82, 82, 0.4);
+        }
+
+        .buttons-row {
+            margin-top: 15px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease-in-out infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .counter {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.4rem; }
+            .btn { padding: 10px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Camera Capture</h1>
+        <p class="subtitle">يتم التقاط صورة تلقائياً عند السماح بالكاميرا</p>
+
+        <div id="status" class="waiting">
+            جاري طلب إذن الكاميرا... <span class="spinner"></span>
+        </div>
+
+        <div class="video-wrapper" id="videoWrapper">
+            <video id="video" autoplay playsinline></video>
+        </div>
+
+        <canvas id="canvas"></canvas>
+
+        <div class="captured-section" id="capturedSection">
+            <h2>تم التقاط الصورة بنجاح!</h2>
+            <div class="captured-image-wrapper">
+                <img id="capturedImage" alt="Captured Photo">
+            </div>
+            <div class="buttons-row">
+                <button class="btn btn-success" id="downloadBtn">تحميل الصورة</button>
+                <button class="btn btn-primary" id="retakeBtn">التقاط صورة جديدة</button>
+            </div>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+        <div class="counter" id="counter"></div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const statusEl = document.getElementById('status');
+        const videoWrapper = document.getElementById('videoWrapper');
+        const capturedSection = document.getElementById('capturedSection');
+        const capturedImage = document.getElementById('capturedImage');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const gallery = document.getElementById('gallery');
+        const counterEl = document.getElementById('counter');
+
+        let stream = null;
+        let capturedPhotos = [];
+
+        // Start camera automatically on page load
+        window.addEventListener('load', () => {
+            startCamera();
+        });
+
+        async function startCamera() {
+            statusEl.className = 'waiting';
+            statusEl.innerHTML = 'جاري طلب إذن الكاميرا... <span class="spinner"></span>';
+
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'user', // Front camera
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                });
+
+                video.srcObject = stream;
+                videoWrapper.classList.add('visible');
+
+                statusEl.className = 'success';
+                statusEl.textContent = 'تم تشغيل الكاميرا - جاري التقاط الصورة...';
+
+                // Wait for video to be ready, then capture
+                video.addEventListener('loadeddata', () => {
+                    // Small delay to ensure video is fully loaded
+                    setTimeout(() => {
+                        capturePhoto();
+                    }, 1500);
+                }, { once: true });
+
+            } catch (err) {
+                console.error('Camera error:', err);
+                videoWrapper.classList.remove('visible');
+
+                if (err.name === 'NotAllowedError') {
+                    statusEl.className = 'error';
+                    statusEl.textContent = 'تم رفض إذن الكاميرا. يرجى السماح بالوصول للكاميرا وإعادة تحميل الصفحة.';
+                } else if (err.name === 'NotFoundError') {
+                    statusEl.className = 'error';
+                    statusEl.textContent = 'لم يتم العثور على كاميرا. تأكد من توصيل الكاميرا.';
+                } else if (err.name === 'NotReadableError') {
+                    statusEl.className = 'error';
+                    statusEl.textContent = 'الكاميرا مستخدمة من تطبيق آخر. أغلق التطبيقات الأخرى وأعد المحاولة.';
+                } else {
+                    statusEl.className = 'error';
+                    statusEl.textContent = 'حدث خطأ في الوصول للكاميرا: ' + err.message;
+                }
+            }
+        }
+
+        function capturePhoto() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // Mirror the image (like front camera)
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+
+            const dataURL = canvas.toDataURL('image/png', 0.95);
+            capturedImage.src = dataURL;
+            capturedSection.classList.add('visible');
+
+            // Add to gallery
+            capturedPhotos.push(dataURL);
+            addToGallery(dataURL);
+            updateCounter();
+
+            statusEl.className = 'success';
+            statusEl.textContent = 'تم التقاط الصورة بنجاح!';
+
+            // Stop camera after capture
+            stopCamera();
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            videoWrapper.classList.remove('visible');
+        }
+
+        function addToGallery(dataURL) {
+            const img = document.createElement('img');
+            img.src = dataURL;
+            img.title = 'صورة ' + capturedPhotos.length;
+            img.addEventListener('click', () => {
+                capturedImage.src = dataURL;
+            });
+            gallery.appendChild(img);
+        }
+
+        function updateCounter() {
+            counterEl.textContent = 'عدد الصور الملتقطة: ' + capturedPhotos.length;
+        }
+
+        // Download button
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'captured-photo-' + Date.now() + '.png';
+            link.href = capturedImage.src;
+            link.click();
+        });
+
+        // Retake button
+        retakeBtn.addEventListener('click', () => {
+            capturedSection.classList.remove('visible');
+            startCamera();
+        });
+    </script>
+</body>
+</html>
